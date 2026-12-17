@@ -1,0 +1,14 @@
+# dependencies / build output
+node_modules/
+dist/
+src-tauri/target/
+src-tauri/gen/
+
+# local preview artifacts
+shots/
+*.log
+.DS_Store
+Thumbs.db
+
+# fetched runtime binaries (scripts/fetch-binaries.ps1)
+src-tauri/resources/bin/

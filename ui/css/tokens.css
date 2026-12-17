@@ -1,0 +1,167 @@
+/* ============================================================
+   Netch Next · VOLT Design System — Tokens
+   设计理念：飞行甲板（Deck）· 墨夜 / 雪白（Ink Night / Snow）· 橙焰（Ember）· 遥测（Telemetry）
+   配色参考 FlClash：主色 #F04D13，语义色取同款系统色（绿 #34C759 / 黄 #FFCC00 / 蓝 #0A84FF / 红 #FF453A）
+   ============================================================ */
+
+:root {
+  /* Typography */
+  --font-ui: "MiSans", "Inter", "HarmonyOS Sans SC", "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", "PingFang SC", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Mono", "SFMono-Regular", "Consolas", monospace;
+
+  /* Layout */
+  --dock-w: 78px;
+  --topbar-h: 50px;
+  --pad: 22px;
+  --gap: 14px;
+
+  /* Radius */
+  --r-xs: 8px;
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 18px;
+  --r-xl: 22px;
+  --r-pill: 999px;
+
+  /* Motion */
+  --ease: cubic-bezier(.22, .61, .36, 1);
+  --t-fast: 130ms;
+  --t-mid: 220ms;
+}
+
+/* ---------- 墨夜 · Dark (default) · 中性灰 + FlClash 橙焰 ---------- */
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #0F0F10;
+  --bg-2: #151516;
+  --surface: #1B1B1C;
+  --surface-2: #232324;
+  --surface-3: #2D2D2E;
+  --surface-hover: #272728;
+  --surface-inset: #121213;
+
+  --line: rgba(255, 255, 255, .07);
+  --line-2: rgba(255, 255, 255, .12);
+  --line-3: rgba(255, 255, 255, .2);
+
+  --text: #F5F5F5;
+  --text-2: #B4B4B4;
+  --text-3: #7E7E82;
+
+  --volt: #F04D13;
+  --volt-2: #FF6B35;
+  --volt-ink: #1C0900;
+  --volt-soft: rgba(240, 77, 19, .14);
+  --volt-line: rgba(240, 77, 19, .4);
+  --accent-text: #FF8A5C;
+  --accent-shadow: rgba(240, 77, 19, .3);
+
+  --cyan: #4DA3FF;
+  --cyan-soft: rgba(77, 163, 255, .12);
+  --ok: #34C759;
+  --ok-soft: rgba(52, 199, 89, .13);
+  --warn: #FFCC00;
+  --warn-soft: rgba(255, 204, 0, .12);
+  --danger: #FF453A;
+  --danger-soft: rgba(255, 69, 58, .14);
+
+  --shadow: 0 22px 54px rgba(0, 0, 0, .55);
+  --shadow-sm: 0 8px 22px rgba(0, 0, 0, .4);
+  --glow: 0 0 0 1px rgba(240, 77, 19, .34), 0 0 34px rgba(240, 77, 19, .22);
+  --grid-dot: rgba(255, 255, 255, .055);
+  --scroll: rgba(255, 255, 255, .14);
+  --term-bg: #121213;
+  --topbar-fill: rgba(15, 15, 16, .78);
+  --dock-fill: #121213;
+}
+
+/* ---------- 雪白 · Light ---------- */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #F4F4F5;
+  --bg-2: #ECECED;
+  --surface: #FFFFFF;
+  --surface-2: #F7F7F8;
+  --surface-3: #EBEBEC;
+  --surface-hover: #F3F3F4;
+  --surface-inset: #F0F0F1;
+
+  --line: rgba(24, 24, 27, .08);
+  --line-2: rgba(24, 24, 27, .14);
+  --line-3: rgba(24, 24, 27, .24);
+
+  --text: #18181B;
+  --text-2: #52525B;
+  --text-3: #8B8B93;
+
+  --volt: #D13E0D;
+  --volt-2: #B53409;
+  --volt-ink: #FFFFFF;
+  --volt-soft: rgba(209, 62, 13, .1);
+  --volt-line: rgba(209, 62, 13, .4);
+  --accent-text: #B93A0B;
+  --accent-shadow: rgba(209, 62, 13, .24);
+
+  --cyan: #0A6FD6;
+  --cyan-soft: rgba(10, 111, 214, .1);
+  --ok: #1F9D45;
+  --ok-soft: rgba(31, 157, 69, .1);
+  --warn: #B37F00;
+  --warn-soft: rgba(179, 127, 0, .1);
+  --danger: #D93025;
+  --danger-soft: rgba(217, 48, 37, .09);
+
+  --shadow: 0 24px 52px rgba(24, 24, 27, .12);
+  --shadow-sm: 0 8px 20px rgba(24, 24, 27, .07);
+  --glow: 0 0 0 1px rgba(209, 62, 13, .36), 0 0 26px rgba(209, 62, 13, .22);
+  --grid-dot: rgba(24, 24, 27, .07);
+  --scroll: rgba(24, 24, 27, .2);
+  --term-bg: #141416;
+  --topbar-fill: rgba(244, 244, 245, .86);
+  --dock-fill: #FAFAFA;
+}
+
+/* Accent presets (data-accent on <html>) — brand default is volt (橙焰 #F04D13) */
+:root[data-accent="cyan"] {
+  --volt: #0A84FF;
+  --volt-2: #3D9BFF;
+  --volt-ink: #04121F;
+  --volt-soft: rgba(10, 132, 255, .14);
+  --volt-line: rgba(10, 132, 255, .42);
+  --accent-text: #6AB0FF;
+  --accent-shadow: rgba(10, 132, 255, .3);
+  --glow: 0 0 0 1px rgba(10, 132, 255, .32), 0 0 34px rgba(10, 132, 255, .2);
+}
+:root[data-theme="light"][data-accent="cyan"] {
+  --volt: #0A6FD6;
+  --volt-2: #085DB5;
+  --volt-ink: #FFFFFF;
+  --volt-soft: rgba(10, 111, 214, .11);
+  --volt-line: rgba(10, 111, 214, .4);
+  --accent-text: #0A5BB0;
+  --accent-shadow: rgba(10, 111, 214, .25);
+  --glow: 0 0 0 1px rgba(10, 111, 214, .36), 0 0 26px rgba(10, 111, 214, .22);
+}
+:root[data-accent="amber"] {
+  --volt: #FFCC00;
+  --volt-2: #FFDA4D;
+  --volt-ink: #1C1400;
+  --volt-soft: rgba(255, 204, 0, .13);
+  --volt-line: rgba(255, 204, 0, .4);
+  --accent-text: #FFD633;
+  --accent-shadow: rgba(255, 204, 0, .28);
+  --glow: 0 0 0 1px rgba(255, 204, 0, .32), 0 0 34px rgba(255, 204, 0, .2);
+}
+:root[data-theme="light"][data-accent="amber"] {
+  --volt: #E0A800;
+  --volt-2: #C79300;
+  --volt-ink: #1C1400;
+  --volt-soft: rgba(224, 168, 0, .15);
+  --volt-line: rgba(224, 168, 0, .45);
+  --accent-text: #8A6500;
+  --accent-shadow: rgba(224, 168, 0, .28);
+  --glow: 0 0 0 1px rgba(224, 168, 0, .38), 0 0 26px rgba(224, 168, 0, .22);
+}

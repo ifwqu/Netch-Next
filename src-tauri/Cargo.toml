@@ -1,0 +1,38 @@
+[package]
+name = "netch-next"
+version = "0.4.12"
+description = "Netch Next — a fresh Rust UI for the Netch game accelerator (VOLT design system)"
+authors = ["ifwqu"]
+license = "GPL-3.0-only"
+repository = "https://github.com/ifwqu/Netch-Next"
+edition = "2021"
+rust-version = "1.77.2"
+
+[lib]
+name = "netch_next_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon", "image-png"] }
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+base64 = "0.22"
+ureq = { version = "2", default-features = false, features = ["tls"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.59", features = [
+  "Win32_Foundation",
+  "Win32_Security",
+  "Win32_System_Threading",
+  "Win32_Networking_WinInet",
+] }
+
+[profile.release]
+codegen-units = 1
+lto = "thin"
+opt-level = "s"
+strip = true

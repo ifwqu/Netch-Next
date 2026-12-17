@@ -1,0 +1,17 @@
+{
+  "name": "netch-next",
+  "private": true,
+  "version": "0.4.12",
+  "description": "Netch Next — VOLT UI for the Netch game accelerator (Tauri v2 + Rust)",
+  "license": "GPL-3.0-only",
+  "scripts": {
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "preview": "python -m http.server 8765 --directory ui",
+    "icons": "python scripts/gen_icon.py",
+    "e2e": "node scripts/e2e.mjs"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  }
+}
