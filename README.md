@@ -2,14 +2,14 @@
   <img src="docs/logo.png" width="104" alt="Netch Next logo" />
 </p>
 
-<h1 align="center">Netch Next</h1>
+<h1 align="center">Netch Rust</h1>
 
 <p align="center">
-  用 Rust（Tauri v2）重写的 Netch 游戏加速客户端 —— 真实 mihomo 核心、深色 / 浅色双主题、零构建前端。
+  Netch Rust（原 Netch Next）— 用 Rust（Tauri v2）重写的 Netch 加速客户端，真实 mihomo 核心、深色 / 浅色双主题。
 </p>
 
 <p align="center">
-  <a href="https://github.com/ifwqu/Netch-Next/actions/workflows/build.yml"><img src="https://github.com/ifwqu/Netch-Next/actions/workflows/build.yml/badge.svg" alt="Build" /></a>
+  <a href="https://github.com/ifwqu/Netch-Rust/actions/workflows/build.yml"><img src="https://github.com/ifwqu/Netch-Rust/actions/workflows/build.yml/badge.svg" alt="Build" /></a>
   <img src="https://img.shields.io/badge/Rust-1.77%2B-000?logo=rust&logoColor=fff" alt="Rust" />
   <img src="https://img.shields.io/badge/Tauri-2-24C8DB?logo=tauri&logoColor=fff" alt="Tauri 2" />
   <img src="https://img.shields.io/badge/platform-Windows%20x64-0078D6?logo=windows&logoColor=fff" alt="Windows x64" />
@@ -26,7 +26,7 @@
 - **实时遥测与连接**：每秒读取 mihomo `/connections`，展示上下行速率、每条连接的进程、目标、命中规则、速率与持续时长。
 - **场景**：总览页一键启停；场景卡节点行点击即可选节点；编辑器支持自动命名（按模式）、扫描文件夹与「运行中的进程」选择目标进程。
 - **组件齐全**：随包内置 Mihomo / sing-box / Xray-core / WinTUN / tun2socks / pcap2socks / nfdriver.sys / GeoIP 数据库（Country.mmdb）/ PAC 规则表，按固定版本与 SHA-256 校验；环境自检 12 项。
-- **界面**：星蓝 `#3B82F6` + 中性灰（墨夜 / 雪白）配色，参考 FlClash 系统蓝；应用图标沿用上游 Netch。
+- **界面**：星蓝 `#3B82F6` + 中性灰（墨夜 / 雪白）配色，参考 FlClash 系统蓝；应用图标为像素小鸡。
 
 ## 截图
 
@@ -40,7 +40,7 @@
 
 ## 下载与使用
 
-最新安装包见 [Releases](https://github.com/ifwqu/Netch-Next/releases/latest)：
+最新安装包见 [Releases](https://github.com/ifwqu/Netch-Rust/releases/latest)：
 
 - `Netch-Next_x64-setup.exe`：NSIS 安装器（当前用户安装，无需管理员权限）
 - `NetchNext-portable.zip`：便携版（exe + `bin/`）
@@ -63,7 +63,7 @@ cargo test --release --manifest-path src-tauri/Cargo.toml
 tauri build
 ```
 
-产物位于 `src-tauri/target/release/bundle/nsis/`。图标由 `python scripts/gen_icon.py` 从 `scripts/netch-icon.png` 生成。
+产物位于 `src-tauri/target/release/bundle/nsis/`。图标由 `python scripts/gen_icon.py` 从 `scripts/chicken.png` 生成。
 
 ## 测试
 

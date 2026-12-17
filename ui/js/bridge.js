@@ -173,7 +173,7 @@ export const bridge = {
       let state = null;
       try { const raw = localStorage.getItem('netch-next-state'); if (raw) state = JSON.parse(raw); } catch { /* ignore */ }
       return {
-        app: { version: '0.4.13', platform: MOCK_ENV.platform, arch: '—', configDir: '', elevated: false },
+        app: { version: '0.4.14', platform: MOCK_ENV.platform, arch: '—', configDir: '', elevated: false },
         env: MOCK_ENV,
         state,
       };

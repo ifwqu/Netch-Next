@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Generate the Netch Next icon set from the upstream Netch icon (scripts/netch-icon.png)
-without any third-party deps.
+"""Generate the Netch Rust icon set from the pixel-chicken sprite without any third-party deps.
 
-The source is the original Netch artwork (blue shutter + yellow lightning bolt, 256x256 RGBA).
-Pure-Python PNG decode -> premultiplied area resampling -> PNGs, a multi-size Windows .ico
-(PNG for 256px, 32-bit DIB below), the README logo and the UI favicon / in-app logo.
+Source: scripts/chicken.png (a 300x300 RGBA frame of the pixel chicken GIF).
+Composes a dark rounded tile with an ember glow and the sprite, then box-filters
+(premultiplied alpha) to the icon sizes, writing PNGs, a multi-size Windows .ico
+(256px PNG entry + 32-bit DIB entries below), the README logo and the UI favicon/logo.
 """
 import os
 import struct
@@ -14,7 +14,12 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ICON_DIR = os.path.join(ROOT, "src-tauri", "icons")
 DOCS_DIR = os.path.join(ROOT, "docs")
 UI_DIR = os.path.join(ROOT, "ui")
-SOURCE = os.path.join(ROOT, "scripts", "netch-icon.png")
+SPRITE = os.path.join(ROOT, "scripts", "chicken.png")
+
+TILE_TOP = (36, 24, 19)      # #241813
+TILE_BOT = (15, 11, 10)      # #0F0B0A
+GLOW = (240, 77, 19)         # #F04D13
+MASTER = 1024
 
 
 def read_png(path):
@@ -71,16 +76,89 @@ def read_png(path):
     return w, h, b"".join(rows)
 
 
-def resize_area(src, sw, sh, size):
-    """Premultiplied area (box) filter resize from sw x sh RGBA to size x size RGBA."""
+def clamp(v, a, b):
+    return a if v < a else b if v > b else v
+
+
+def render_master():
+    sw, sh, src = read_png(SPRITE)
+    minx, miny, maxx, maxy = sw, sh, -1, -1
+    for y in range(sh):
+        row = y * sw * 4
+        for x in range(sw):
+            if src[row + x * 4 + 3] > 8:
+                if x < minx: minx = x
+                if y < miny: miny = y
+                if x > maxx: maxx = x
+                if y > maxy: maxy = y
+    bw = maxx - minx + 1
+    bh = maxy - miny + 1
+
+    S = MASTER
+    inset = 36.0
+    half = S / 2.0 - inset
+    radius = 236.0
+    aa = 1.35
+    scale = (S * 0.68) / bw
+    dw = bw * scale
+    dh = bh * scale
+    left = (S - dw) / 2.0
+    top = (S - dh) / 2.0 - S * 0.008
+
+    out = bytearray(S * S * 4)
+    for py in range(S):
+        y = py + 0.5
+        for px in range(S):
+            x = px + 0.5
+            qx = abs(x - S / 2.0) - (half - radius)
+            qy = abs(y - S / 2.0) - (half - radius)
+            outside = (max(qx, 0.0) ** 2 + max(qy, 0.0) ** 2) ** 0.5
+            d_rect = outside + min(max(qx, qy), 0.0) - radius
+            cov = clamp(0.5 - d_rect / aa, 0.0, 1.0)
+            idx = (py * S + px) * 4
+            if cov <= 0.0:
+                continue
+
+            t = clamp((y - (S / 2.0 - half)) / (2.0 * half), 0.0, 1.0)
+            r = TILE_TOP[0] + (TILE_BOT[0] - TILE_TOP[0]) * t
+            g = TILE_TOP[1] + (TILE_BOT[1] - TILE_TOP[1]) * t
+            b = TILE_TOP[2] + (TILE_BOT[2] - TILE_TOP[2]) * t
+
+            gx, gy = S * 0.66, S * 0.30
+            gd = (((x - gx) ** 2 + (y - gy) ** 2) ** 0.5) / (S * 0.62)
+            ga = 0.30 * max(0.0, 1.0 - gd) ** 1.6
+            r += (GLOW[0] - r) * ga
+            g += (GLOW[1] - g) * ga
+            b += (GLOW[2] - b) * ga
+
+            if left <= x < left + dw and top <= y < top + dh:
+                sx = minx + int((x - left) / scale)
+                sy = miny + int((y - top) / scale)
+                if 0 <= sx < sw and 0 <= sy < sh:
+                    si = (sy * sw + sx) * 4
+                    sa = src[si + 3] / 255.0
+                    if sa > 0.0:
+                        r = r + (src[si] - r) * sa
+                        g = g + (src[si + 1] - g) * sa
+                        b = b + (src[si + 2] - b) * sa
+
+            out[idx] = clamp(int(round(r)), 0, 255)
+            out[idx + 1] = clamp(int(round(g)), 0, 255)
+            out[idx + 2] = clamp(int(round(b)), 0, 255)
+            out[idx + 3] = int(round(cov * 255))
+    return out
+
+
+def resize_area(master, size):
+    """Area (box) filter with premultiplied alpha from the 1024 master."""
+    S = MASTER
     out = bytearray(size * size * 4)
-    fx = sw / float(size)
-    fy = sh / float(size)
+    fx = S / float(size)
     for dy in range(size):
-        y0 = dy * fy
-        y1 = (dy + 1) * fy
+        y0 = dy * fx
+        y1 = (dy + 1) * fx
         sy0 = int(y0)
-        sy1 = min(sh, int(y1) + (0 if y1 == int(y1) else 1))
+        sy1 = min(S, int(y1) + (0 if y1 == int(y1) else 1))
         wy = []
         for sy in range(sy0, sy1):
             ov = min(y1, sy + 1.0) - max(y0, float(sy))
@@ -90,30 +168,30 @@ def resize_area(src, sw, sh, size):
             x0 = dx * fx
             x1 = (dx + 1) * fx
             sx0 = int(x0)
-            sx1 = min(sw, int(x1) + (0 if x1 == int(x1) else 1))
+            sx1 = min(S, int(x1) + (0 if x1 == int(x1) else 1))
             sa_sum = 0.0
             pr = pg = pb = 0.0
             for sy, oy in wy:
-                row = sy * sw * 4
+                row = sy * S * 4
                 for sx in range(sx0, sx1):
                     ox = min(x1, sx + 1.0) - max(x0, float(sx))
                     if ox <= 0:
                         continue
                     w = ox * oy
                     si = row + sx * 4
-                    a = src[si + 3]
+                    a = master[si + 3]
                     if a:
                         wa = w * a
                         sa_sum += wa
-                        pr += src[si] * wa
-                        pg += src[si + 1] * wa
-                        pb += src[si + 2] * wa
+                        pr += master[si] * wa
+                        pg += master[si + 1] * wa
+                        pb += master[si + 2] * wa
             oi = (dy * size + dx) * 4
             if sa_sum > 0.0:
-                out[oi] = min(255, max(0, int(round(pr / sa_sum))))
-                out[oi + 1] = min(255, max(0, int(round(pg / sa_sum))))
-                out[oi + 2] = min(255, max(0, int(round(pb / sa_sum))))
-                out[oi + 3] = min(255, max(0, int(round(sa_sum / (fx * fy)))))
+                out[oi] = clamp(int(round(pr / sa_sum)), 0, 255)
+                out[oi + 1] = clamp(int(round(pg / sa_sum)), 0, 255)
+                out[oi + 2] = clamp(int(round(pb / sa_sum)), 0, 255)
+                out[oi + 3] = clamp(int(round(sa_sum / (fx * fx))), 0, 255)
     return bytes(out)
 
 
@@ -150,7 +228,6 @@ def dib_bytes(size, rgba):
 
 
 def ico_bytes(images):
-    """images: list of (size, png_or_dib_bytes, is_png)."""
     count = len(images)
     out = bytearray(struct.pack("<HHH", 0, 1, count))
     offset = 6 + 16 * count
@@ -169,12 +246,12 @@ def ico_bytes(images):
 def main():
     os.makedirs(ICON_DIR, exist_ok=True)
     os.makedirs(DOCS_DIR, exist_ok=True)
-    sw, sh, src = read_png(SOURCE)
-    cache = {}
+    master = render_master()
+    cache = {MASTER: master}
 
     def get(size):
         if size not in cache:
-            cache[size] = src if (size == sw == sh) else resize_area(src, sw, sh, size)
+            cache[size] = resize_area(master, size)
         return cache[size]
 
     for name, size in [("32x32.png", 32), ("128x128.png", 128), ("128x128@2x.png", 256), ("icon.png", 512)]:

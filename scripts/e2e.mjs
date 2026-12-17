@@ -302,7 +302,7 @@ try {
     eq(await js('document.documentElement.dataset.theme'), 'dark', '恢复深色');
   });
 
-  await test('品牌图标与 FlClash 系统蓝配色：Dock / 关于页显示上游 Netch 图标，中性灰令牌随主题与强调色切换', async () => {
+  await test('品牌图标与 FlClash 系统蓝配色：Dock / 关于页显示像素小鸡图标，中性灰令牌随主题与强调色切换', async () => {
     const logo = await js(`(() => { const img = __t.q('.dock-logo img'); return img ? { src: img.getAttribute('src'), ok: img.complete && img.naturalWidth > 0, w: img.naturalWidth } : null; })()`);
     assert(logo && logo.src === 'logo.png' && logo.ok, 'Dock 品牌图标未加载: ' + JSON.stringify(logo));
     const tok = (name) => js(`getComputedStyle(document.documentElement).getPropertyValue('${name}').trim()`);
@@ -344,7 +344,7 @@ try {
     eq(s.nodes.length, 0, '节点数');
     eq(s.scenes.length, 0, '场景数');
     eq(s.logs.length, 1, '日志条数');
-    includes(s.logs[0].msg, 'Netch Next 0.4.13 已启动', '启动日志');
+    includes(s.logs[0].msg, 'Netch Next 0.4.14 已启动', '启动日志');
     eq(s.modes.length, 10, '内置模式数');
     eq(s.modes.filter((m) => m.id === 'process/Custom').length, 1, '指定进程模式');
     eq(s.modes.filter((m) => m.id === 'process/Global').length, 1, '全局进程模式');
@@ -428,7 +428,7 @@ try {
     eq(s.env.checks.length, 12, '自检项数');
     assert(s.env.checks.every((c) => c.ok === false && c.detail === '未检测（浏览器预览）'), '所有自检项应为未检测');
     eq(s.app.platform, '浏览器预览（无 Tauri 后端）', '平台标识');
-    eq(s.app.version, '0.4.13', '版本');
+    eq(s.app.version, '0.4.14', '版本');
   });
 
   await test('下载页：组件状态取自环境自检，无假下载/假进度', async () => {
@@ -1214,12 +1214,12 @@ try {
     await toastHas('NAT 检测未执行');
   });
 
-  await test('环境自检列表 12 项、版本行 v0.4.13、检查更新诚实提示', async () => {
+  await test('环境自检列表 12 项、版本行 v0.4.14、检查更新诚实提示', async () => {
     eq(await js('__t.count("#sec-system .health-row")'), 12, '自检行数');
     includes(await js('__t.text("#sec-system .health-list")'), '未检测（浏览器预览）', '自检说明');
-    includes(await js('__t.text("#sec-maintenance")'), 'Netch Next v0.4.13', '版本行');
+    includes(await js('__t.text("#sec-maintenance")'), 'Netch Next v0.4.14', '版本行');
     await js('__t.click("[data-act=\\"check-update\\"]")');
-    await toastHas('当前版本 v0.4.13（尚未接入更新服务器）');
+    await toastHas('当前版本 v0.4.14（尚未接入更新服务器）');
     await js('__t.click("[data-act=\\"open-dir\\"]")');
     await sleep(80);
   });
@@ -1246,15 +1246,15 @@ try {
   /* ---------------------------------------------------------------- 关于页 */
   section('关于页 · 版本 / 环境 / 致谢 / 链接');
   await go('about');
-  await test('关于页展示 v0.4.13、浏览器预览平台与 12 项致谢', async () => {
+  await test('关于页展示 v0.4.14、浏览器预览平台与 12 项致谢', async () => {
     includes(await js('__t.text(".about-hero h1")'), 'Netch Next', '标题');
-    includes(await js('__t.text(".about-hero h1")'), 'v0.4.13', '版本徽章');
+    includes(await js('__t.text(".about-hero h1")'), 'v0.4.14', '版本徽章');
     includes(await js('__t.text(".about-info")'), '浏览器预览（无 Tauri 后端）', '平台');
     includes(await js('__t.text(".about-info")'), 'Tauri 2 · Rust', '运行时');
     eq(await js('__t.count(".credits-grid")'), 2, '致谢网格数');
     eq(await js('__t.qa(".credits-grid")[1].querySelectorAll(".credit").length'), 12, '开源组件致谢 12 项');
     eq(await js('__t.count(".about-links .link-tile")'), 5, '外链数');
-    includes(await js('__t.q(".about-links .link-tile").getAttribute("href")'), 'github.com/ifwqu/Netch-Next', '仓库链接');
+    includes(await js('__t.q(".about-links .link-tile").getAttribute("href")'), 'github.com/ifwqu/Netch-Rust', '仓库链接');
   });
 
   /* ---------------------------------------------------------------- 命令面板 */
