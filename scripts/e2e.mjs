@@ -344,7 +344,7 @@ try {
     eq(s.nodes.length, 0, '节点数');
     eq(s.scenes.length, 0, '场景数');
     eq(s.logs.length, 1, '日志条数');
-    includes(s.logs[0].msg, 'Netch Next 0.4.14 已启动', '启动日志');
+    includes(s.logs[0].msg, 'Netch Next 0.4.15 已启动', '启动日志');
     eq(s.modes.length, 10, '内置模式数');
     eq(s.modes.filter((m) => m.id === 'process/Custom').length, 1, '指定进程模式');
     eq(s.modes.filter((m) => m.id === 'process/Global').length, 1, '全局进程模式');
@@ -362,6 +362,17 @@ try {
     includes(await js('__t.text(".mini-log .log-line")'), '已启动', '最近日志内容');
     eq(await js('__t.count(".hero-modes .badge")'), 0, '无模式徽章');
     eq(await js('__t.text("[data-live=\\"lat\\"]")'), '—', '延迟为 —');
+  });
+
+  await test('总览空状态：hero 提供「新建场景」入口并保留禁用启动按钮', async () => {
+    const label = await js('(() => { const a = document.querySelector(".hero-cta a[data-nav=\\"scenes\\"]"); return a ? a.textContent.replace(/\\s+/g, " ").trim() : null; })()');
+    includes(label || '', '新建场景', 'hero 新建场景入口');
+    eq(await js('__t.count(".hero-cta [data-act=\\"power\\"]")'), 1, '保留禁用启动按钮');
+    eq(await js('__t.q(".hero-cta [data-act=\\"power\\"]").disabled'), true, '启动按钮仍禁用');
+    await js('document.querySelector(".hero-cta a[data-nav=\\"scenes\\"]").click()');
+    await waitFor('location.hash === "#/scenes"', 2500);
+    includes(await js('__t.text(".page-head h1")'), '场景', '跳转到场景页');
+    await go('overview');
   });
 
   await test('总览运行环境卡片：5 行自检完整收在卡片内，不溢出到场景速启（1440 与 1080 宽度）', async () => {
@@ -428,7 +439,7 @@ try {
     eq(s.env.checks.length, 12, '自检项数');
     assert(s.env.checks.every((c) => c.ok === false && c.detail === '未检测（浏览器预览）'), '所有自检项应为未检测');
     eq(s.app.platform, '浏览器预览（无 Tauri 后端）', '平台标识');
-    eq(s.app.version, '0.4.14', '版本');
+    eq(s.app.version, '0.4.15', '版本');
   });
 
   await test('下载页：组件状态取自环境自检，无假下载/假进度', async () => {
@@ -1214,12 +1225,12 @@ try {
     await toastHas('NAT 检测未执行');
   });
 
-  await test('环境自检列表 12 项、版本行 v0.4.14、检查更新诚实提示', async () => {
+  await test('环境自检列表 12 项、版本行 v0.4.15、检查更新诚实提示', async () => {
     eq(await js('__t.count("#sec-system .health-row")'), 12, '自检行数');
     includes(await js('__t.text("#sec-system .health-list")'), '未检测（浏览器预览）', '自检说明');
-    includes(await js('__t.text("#sec-maintenance")'), 'Netch Next v0.4.14', '版本行');
+    includes(await js('__t.text("#sec-maintenance")'), 'Netch Next v0.4.15', '版本行');
     await js('__t.click("[data-act=\\"check-update\\"]")');
-    await toastHas('当前版本 v0.4.14（尚未接入更新服务器）');
+    await toastHas('当前版本 v0.4.15（尚未接入更新服务器）');
     await js('__t.click("[data-act=\\"open-dir\\"]")');
     await sleep(80);
   });
@@ -1246,9 +1257,9 @@ try {
   /* ---------------------------------------------------------------- 关于页 */
   section('关于页 · 版本 / 环境 / 致谢 / 链接');
   await go('about');
-  await test('关于页展示 v0.4.14、浏览器预览平台与 12 项致谢', async () => {
+  await test('关于页展示 v0.4.15、浏览器预览平台与 12 项致谢', async () => {
     includes(await js('__t.text(".about-hero h1")'), 'Netch Next', '标题');
-    includes(await js('__t.text(".about-hero h1")'), 'v0.4.14', '版本徽章');
+    includes(await js('__t.text(".about-hero h1")'), 'v0.4.15', '版本徽章');
     includes(await js('__t.text(".about-info")'), '浏览器预览（无 Tauri 后端）', '平台');
     includes(await js('__t.text(".about-info")'), 'Tauri 2 · Rust', '运行时');
     eq(await js('__t.count(".credits-grid")'), 2, '致谢网格数');

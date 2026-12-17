@@ -1,6 +1,6 @@
 [package]
 name = "netch-next"
-version = "0.4.14"
+version = "0.4.15"
 description = "Netch Next — a fresh Rust UI for the Netch game accelerator (VOLT design system)"
 authors = ["ifwqu"]
 license = "GPL-3.0-only"

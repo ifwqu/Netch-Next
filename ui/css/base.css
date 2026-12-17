@@ -14,7 +14,10 @@ body {
   font-size: 13.5px;
   line-height: 1.5;
   color: var(--text);
-  background: var(--bg);
+  background:
+    radial-gradient(1100px 620px at 8% -12%, var(--volt-soft), transparent 62%),
+    radial-gradient(900px 560px at 108% 112%, var(--cyan-soft), transparent 64%),
+    var(--bg);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overflow: hidden;
@@ -136,3 +139,11 @@ html[data-motion="reduced"] *::after {
     transition-duration: .001ms !important;
   }
 }
+
+/* v0.4.15 — interaction polish */
+.btn { transition: background var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease), transform var(--t-fast) var(--ease); }
+.btn:active:not(:disabled), .chip:active, .seg button:active, .dock-item:active { transform: translateY(1px) scale(.99); }
+
+/* v0.4.15 — interaction polish */
+.btn { transition: background var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease), transform var(--t-fast) var(--ease); }
+.btn:active:not(:disabled), .chip:active, .seg button:active, .dock-item:active { transform: translateY(1px) scale(.99); }

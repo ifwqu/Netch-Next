@@ -68,7 +68,7 @@ tauri build
 ## 测试
 
 - Rust 单元测试 35 项：`cargo test --release --manifest-path src-tauri/Cargo.toml`
-- UI 端到端测试 87 项：`npm run e2e`（先 `python -m http.server 8765 --directory ui`）
+- UI 端到端测试 88 项：`npm run e2e`（先 `python -m http.server 8765 --directory ui`）
 - 真实应用冒烟 19 项：`node scripts/app-smoke.mjs --port=9336 --sub=<订阅地址>`
 
 ## 文档

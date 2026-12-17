@@ -402,7 +402,7 @@ export async function initStore() {
     .map((sc) => ({ ...sc, processes: Array.isArray(sc.processes) ? sc.processes : [] }));
   /* Logs are session diagnostics; don't carry stale (possibly fabricated) entries across upgrades. */
   const logs = [];
-  logs.push({ ts: hhmmss(), level: 'info', source: 'app', msg: `Netch Next ${(boot.app && boot.app.version) || '0.4.14'} 已启动` });
+  logs.push({ ts: hhmmss(), level: 'info', source: 'app', msg: `Netch Next ${(boot.app && boot.app.version) || '0.4.15'} 已启动` });
   const state = {
     app: boot.app,
     env: boot.env,
@@ -416,7 +416,7 @@ export async function initStore() {
     engine: { phase: 'idle', sceneId: null, startedAt: null, step: '', progress: 0 },
     nat: null,
   };
-  /* v0.4.14: old builds auto-named scenes as "NODE · 模式" — strip the node prefix and use the mode-based name. */
+  /* v0.4.15: old builds auto-named scenes as "NODE · 模式" — strip the node prefix and use the mode-based name. */
   let migratedName = false;
   state.scenes.forEach((sc) => {
     const n = state.nodes.find((x) => x.id === sc.nodeId);

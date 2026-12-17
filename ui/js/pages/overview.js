@@ -172,6 +172,7 @@ export default {
     : busy
       ? `<button class="btn btn-volt btn-lg" disabled>${icon('power', 18)} ${e.phase === 'starting' ? '正在启动…' : '正在停止…'}</button>`
       : `<button class="btn btn-volt btn-lg" data-act="power" ${scene && node ? '' : 'disabled'}>${icon('power', 18)} 启动加速</button>`}
+          ${!scene && !busy && !running ? `<a class="btn btn-soft btn-lg" href="#/scenes" data-nav="scenes">${icon('plus', 15)} 新建场景</a>` : ''}
           <button class="btn btn-ghost btn-lg" data-act="retest" ${node ? '' : 'disabled'} title="重新测量节点延迟">${icon('refresh', 15)} 重测延迟</button>
         </div>
       </div>

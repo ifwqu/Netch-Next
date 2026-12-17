@@ -672,3 +672,17 @@
   .hero { grid-template-columns: 1fr; }
   .gauge { justify-self: center; }
 }
+
+/* v0.4.15 — polish: KPI hover lift, running hero ambient, scene node chevron */
+.card.kpi { transition: transform var(--t-mid) var(--ease), border-color var(--t-mid) var(--ease), box-shadow var(--t-mid) var(--ease); }
+.card.kpi:hover { transform: translateY(-2px); border-color: var(--line-2); box-shadow: var(--shadow-sm); }
+.hero.running { background: radial-gradient(640px 360px at 84% 22%, var(--volt-soft), transparent 70%), radial-gradient(460px 300px at 6% 102%, var(--cyan-soft), transparent 70%), var(--surface); }
+.scene-tile .st-node svg { transition: transform var(--t-fast) var(--ease); }
+.scene-tile:hover .st-node svg { transform: translateX(2px); }
+
+/* v0.4.15 — polish: KPI hover lift, running hero ambient, scene node chevron */
+.card.kpi { transition: transform var(--t-mid) var(--ease), border-color var(--t-mid) var(--ease), box-shadow var(--t-mid) var(--ease); }
+.card.kpi:hover { transform: translateY(-2px); border-color: var(--line-2); box-shadow: var(--shadow-sm); }
+.hero.running { background: radial-gradient(640px 360px at 84% 22%, var(--volt-soft), transparent 70%), radial-gradient(460px 300px at 6% 102%, var(--cyan-soft), transparent 70%), var(--surface); }
+.scene-tile .st-node svg { transition: transform var(--t-fast) var(--ease); }
+.scene-tile:hover .st-node svg { transform: translateX(2px); }

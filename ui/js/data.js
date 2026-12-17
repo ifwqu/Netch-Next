@@ -1,6 +1,6 @@
 /* Netch Next — static catalogs (no sample nodes / scenes / connections / logs live here) */
 
-export const APP = { name: 'Netch Next', version: '0.4.14', repo: 'https://github.com/ifwqu/Netch-Rust', upstream: 'https://github.com/ifwqu/Netch' };
+export const APP = { name: 'Netch Next', version: '0.4.15', repo: 'https://github.com/ifwqu/Netch-Rust', upstream: 'https://github.com/ifwqu/Netch' };
 
 export const flagOf = (cc) => {
   if (!cc || cc.length !== 2) return '🌐';

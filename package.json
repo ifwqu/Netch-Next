@@ -1,7 +1,7 @@
 {
   "name": "netch-next",
   "private": true,
-  "version": "0.4.14",
+  "version": "0.4.15",
   "description": "Netch Next — VOLT UI for the Netch game accelerator (Tauri v2 + Rust)",
   "license": "GPL-3.0-only",
   "scripts": {
