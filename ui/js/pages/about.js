@@ -63,12 +63,12 @@ export default {
       <div class="card card-pad page-enter">
         <div class="card-head">
           <div class="card-title">${icon('palette', 16)}设计语言 · VOLT</div>
-          <span class="card-hint">橙焰 × 中性灰 × 遥测 · 配色参考 FlClash</span>
+          <span class="card-hint">星蓝 × 中性灰 × 遥测 · 配色参考 FlClash</span>
         </div>
         <div class="credits-grid" style="grid-template-columns:repeat(auto-fill,minmax(230px,1fr))">
-          <div class="credit"><div class="row" style="margin-bottom:6px"><span style="width:18px;height:18px;border-radius:6px;background:#F04D13"></span><span style="width:18px;height:18px;border-radius:6px;background:#0F0F10;border:1px solid var(--line-2)"></span><span style="width:18px;height:18px;border-radius:6px;background:#4DA3FF"></span></div><div class="cn">橙焰 Ember · #F04D13</div><div class="cr">主强调色（参考 FlClash 默认主色）：启动按钮、激活指示、遥测上行曲线；暖夜底上唯一的高饱和信号。</div></div>
-          <div class="credit"><div class="cn">墨夜 Ink Night · #0F0F10</div><div class="cr">深色主题底色（中性炭黑），卡片 #1B1B1C + 1px 发丝描边；语义色取同款系统色：绿 #34C759 / 黄 #FFCC00 / 蓝 #0A84FF / 红 #FF453A。</div></div>
-          <div class="credit"><div class="cn">雪白 Snow · #F4F4F5</div><div class="cr">浅色主题中性浅灰底 + 纯白卡片；橙红仅作填充色（配白色文字），文字强调改用深橙红 #B93A0B。</div></div>
+          <div class="credit"><div class="row" style="margin-bottom:6px"><span style="width:18px;height:18px;border-radius:6px;background:#3B82F6"></span><span style="width:18px;height:18px;border-radius:6px;background:#0D1117;border:1px solid var(--line-2)"></span><span style="width:18px;height:18px;border-radius:6px;background:#22D3EE"></span></div><div class="cn">星蓝 Nebula · #3B82F6</div><div class="cr">主强调色（参考 FlClash 系统蓝）：启动按钮、激活指示、遥测上行曲线；中性灰底上唯一的高饱和信号。</div></div>
+          <div class="credit"><div class="cn">墨夜 Ink Night · #0D1117</div><div class="cr">深色主题底色（冷调炭黑），卡片 #161B22 + 1px 发丝描边；语义色取同款系统色：绿 #34C759 / 黄 #FFCC00 / 青 #22D3EE / 红 #FF453A。</div></div>
+          <div class="credit"><div class="cn">雪白 Snow · #F5F7FA</div><div class="cr">浅色主题冷调浅灰底 + 纯白卡片；星蓝作填充色配白色文字，文字强调改用深蓝 #1D4ED8。</div></div>
           <div class="credit"><div class="cn">字体与节奏</div><div class="cr">MiSans / Inter 界面字体，JetBrains Mono 数字与等宽信息；4px 基线，18px 卡片圆角。</div></div>
         </div>
       </div>

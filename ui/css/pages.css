@@ -582,29 +582,29 @@
 .theme-card .tl { font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: space-between; }
 .theme-card .tl svg { width: 14px; height: 14px; color: var(--accent-text); opacity: 0; }
 .theme-card.active .tl svg { opacity: 1; }
-.tp-dark { background: #0F0F10; }
-.tp-dark .tp-dock { background: #151516; }
-.tp-dark .tp-bar { background: #2D2D2E; }
-.tp-dark .tp-card { background: #1B1B1C; }
-.tp-dark .tp-dot { background: #F04D13; }
-.tp-light { background: #ECECED; }
+.tp-dark { background: #0D1117; }
+.tp-dark .tp-dock { background: #11161D; }
+.tp-dark .tp-bar { background: #282F3A; }
+.tp-dark .tp-card { background: #161B22; }
+.tp-dark .tp-dot { background: #3B82F6; }
+.tp-light { background: #EEF1F5; }
 .tp-light .tp-dock { background: #FFFFFF; }
 .tp-light .tp-bar { background: #FFFFFF; }
 .tp-light .tp-card { background: #FFFFFF; }
-.tp-light .tp-dot { background: #D13E0D; }
-.tp-auto { background: linear-gradient(90deg, #0F0F10 0 50%, #ECECED 50% 100%); }
-.tp-auto .tp-dock { background: linear-gradient(90deg, #151516 0 50%, #FFFFFF 50% 100%); }
-.tp-auto .tp-bar { background: linear-gradient(90deg, #2D2D2E 0 50%, #FFFFFF 50% 100%); }
-.tp-auto .tp-card { background: linear-gradient(90deg, #1B1B1C 0 50%, #FFFFFF 50% 100%); }
-.tp-auto .tp-dot { background: linear-gradient(90deg, #F04D13 0 50%, #D13E0D 50% 100%); }
+.tp-light .tp-dot { background: #2563EB; }
+.tp-auto { background: linear-gradient(90deg, #0D1117 0 50%, #EEF1F5 50% 100%); }
+.tp-auto .tp-dock { background: linear-gradient(90deg, #11161D 0 50%, #FFFFFF 50% 100%); }
+.tp-auto .tp-bar { background: linear-gradient(90deg, #282F3A 0 50%, #FFFFFF 50% 100%); }
+.tp-auto .tp-card { background: linear-gradient(90deg, #161B22 0 50%, #FFFFFF 50% 100%); }
+.tp-auto .tp-dot { background: linear-gradient(90deg, #3B82F6 0 50%, #2563EB 50% 100%); }
 
 .accent-row { display: flex; gap: 8px; }
 .accent-dot { width: 26px; height: 26px; border-radius: 9px; border: 2px solid transparent; position: relative; transition: transform var(--t-fast); }
 .accent-dot:hover { transform: scale(1.08); }
 .accent-dot.active { border-color: var(--text); }
-.accent-dot.volt { background: #F04D13; }
-.accent-dot.cyan { background: #0A84FF; }
-.accent-dot.amber { background: #FFCC00; }
+.accent-dot.volt { background: #3B82F6; }
+.accent-dot.cyan { background: #06B6D4; }
+.accent-dot.amber { background: #F59E0B; }
 
 /* ============================================================
    9. ABOUT

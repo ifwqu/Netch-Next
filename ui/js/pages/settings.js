@@ -49,9 +49,9 @@ export default {
             </button>`).join('')}
         </div>
         <div class="set-row">
-          <div><div class="sl">强调色</div><div class="sd">橙红（默认，参考 FlClash）· 系统蓝 · 琥珀，用于主按钮、激活指示与遥测曲线。</div></div>
+          <div><div class="sl">强调色</div><div class="sd">星蓝（默认，FlClash 系统蓝）· 青 · 琥珀，用于主按钮、激活指示与遥测曲线。</div></div>
           <div class="sc"><div class="accent-row">
-            ${[['volt', '橙红'], ['cyan', '系统蓝'], ['amber', '琥珀']].map(([v, l]) => `<button class="accent-dot ${v} ${(st.accent || 'volt') === v ? 'active' : ''}" data-accent-set="${v}" title="${l}"></button>`).join('')}
+            ${[['volt', '星蓝'], ['cyan', '青'], ['amber', '琥珀']].map(([v, l]) => `<button class="accent-dot ${v} ${(st.accent || 'volt') === v ? 'active' : ''}" data-accent-set="${v}" title="${l}"></button>`).join('')}
           </div></div>
         </div>
         <div class="set-row">
@@ -125,7 +125,7 @@ export default {
           <div class="sc"><button class="btn btn-sm btn-soft" data-act="wizard">${icon('rocket', 13)}重新打开向导</button></div>
         </div>
         <div class="set-row">
-          <div><div class="sl">版本</div><div class="sd">Netch Next v${esc((s.app && s.app.version) || '0.4.12')} · Tauri 2 · Rust</div></div>
+          <div><div class="sl">版本</div><div class="sd">Netch Next v${esc((s.app && s.app.version) || '0.4.13')} · Tauri 2 · Rust</div></div>
           <div class="sc"><button class="btn btn-sm btn-ghost" data-act="check-update">${icon('refresh', 13)}检查更新</button></div>
         </div>`,
     };
@@ -226,7 +226,7 @@ export default {
     el.querySelector('[data-act="open-dir"]')?.addEventListener('click', () => window.__bridge.openPath((store.state.app || {}).configDir || ''));
     el.querySelector('[data-act="wizard"]')?.addEventListener('click', () => window.__openWizard && window.__openWizard());
     el.querySelector('[data-act="check-update"]')?.addEventListener('click', () => {
-      import('../ui.js').then(({ toast }) => toast('当前版本 v' + ((store.state.app || {}).version || '0.4.12') + '（尚未接入更新服务器）', 'info'));
+      import('../ui.js').then(({ toast }) => toast('当前版本 v' + ((store.state.app || {}).version || '0.4.13') + '（尚未接入更新服务器）', 'info'));
     });
   },
 };
